@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sevgi Dəvəti 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- html2canvas for postcard screenshot -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- STEP 1: Question Page -->
+<div class="page active" id="page1">
+    <div class="page-content">
+        <div class="love-icon">💝</div>
+        <h1 class="main-question">Benimle görüşmeye<br>gelecek misin?</h1>
+        <div class="subtitle">Seni görmek çox istəyirəm... 🌹</div>
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">Evet 💕</button>
+            <button class="btn btn-no" id="noBtn" onclick="handleNo()">Hayır 🙈</button>
+        </div>
+    </div>
+</div>
+
+<!-- STEP 2: Date & Time Selection -->
+<div class="page" id="page2">
+    <div class="page-content page2-content">
+        <div class="page2-header">
+            <div class="love-icon small">📅</div>
+            <h2 class="page-title">Tarihi ayarla</h2>
+            <p class="page-sub">Nə vaxt görüşəcəyik? 🌸</p>
+        </div>
+        <div class="date-time-wrapper">
+            <!-- Calendar -->
+            <div class="calendar-section">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="cal-nav" onclick="prevMonth()">&#8249;</button>
+                        <span class="cal-month-year" id="calMonthYear"></span>
+                        <button class="cal-nav" onclick="nextMonth()">&#8250;</button>
+                    </div>
+                    <div class="cal-weekdays">
+                        <span>B</span><span>Ç.A</span><span>Ç</span><span>C.A</span><span>C</span><span>Ş</span><span>B</span>
+                    </div>
+                    <div class="cal-days" id="calDays"></div>
+                </div>
+                <div class="selected-date-display" id="selectedDateDisplay">
+                    <span>📅 Tarix seçilməyib</span>
+                </div>
+            </div>
+
+            <!-- Time Selection -->
+            <div class="time-section">
+                <h3 class="time-title">Hangi zaman? ⏰</h3>
+                <div class="time-options">
+                    <div class="time-option" onclick="selectTime('sabah', this)">
+                        <div class="time-icon">🌅</div>
+                        <span>Sabah</span>
+                        <small>09:00 - 12:00</small>
+                    </div>
+                    <div class="time-option" onclick="selectTime('gunorta', this)">
+                        <div class="time-icon">☀️</div>
+                        <span>Günorta</span>
+                        <small>12:00 - 15:00</small>
+                    </div>
+                    <div class="time-option" onclick="selectTime('axsam', this)">
+                        <div class="time-icon">🌆</div>
+                        <span>Axşam</span>
+                        <small>18:00 - 21:00</small>
+                    </div>
+                    <div class="time-option" onclick="selectTime('gece', this)">
+                        <div class="time-icon">🌙</div>
+                        <span>Gecə</span>
+                        <small>21:00 - 00:00</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-next" onclick="goToPage3()" id="nextBtn2">Sonra ➜</button>
+    </div>
+</div>
+
+<!-- STEP 3: Food & Drink Selection -->
+<div class="page" id="page3">
+    <div class="page-content">
+        <div class="love-icon small">🍽️</div>
+        <h2 class="page-title">Ne yapak? 🥰</h2>
+        <p class="page-sub">Birlikdə nə yeyəcəyik? Seç! 😋</p>
+        <div class="food-grid">
+            <div class="food-card" onclick="selectFood('pizza', this)">
+                <div class="food-emoji">🍕</div>
+                <span>Pizza</span>
+            </div>
+            <div class="food-card" onclick="selectFood('doner', this)">
+                <div class="food-emoji">🌯</div>
+                <span>Dönər</span>
+            </div>
+            <div class="food-card" onclick="selectFood('burger', this)">
+                <div class="food-emoji">🍔</div>
+                <span>Burger</span>
+            </div>
+            <div class="food-card" onclick="selectFood('cay', this)">
+                <div class="food-emoji">🍵</div>
+                <span>Çay</span>
+            </div>
+            <div class="food-card" onclick="selectFood('kofe', this)">
+                <div class="food-emoji">☕</div>
+                <span>Kofe</span>
+            </div>
+            <div class="food-card" onclick="selectFood('sirniyyat', this)">
+                <div class="food-emoji">🍰</div>
+                <span>Şirniyyat</span>
+            </div>
+        </div>
+        <button class="btn btn-next" onclick="goToPage4()" id="nextBtn3">Sonra ➜</button>
+    </div>
+</div>
+
+<!-- STEP 4: Postcard -->
+<div class="page" id="page4">
+    <div class="page-content">
+        <h2 class="page-title">Açıqcan hazırdır! 💌</h2>
+        <p class="page-sub">WhatsApp-a göndər! 📱</p>
+
+        <!-- Postcard -->
+        <div class="postcard" id="postcard">
+            <div class="postcard-inner">
+                <div class="postcard-hearts">💕 💖 💕</div>
+                <div class="postcard-top">
+                    <div class="postcard-emoji">💌</div>
+                    <h3 class="postcard-title">Sevgi Dəvəti</h3>
+                </div>
+                <div class="postcard-divider">~ ♥ ~</div>
+                <div class="postcard-body">
+                    <div class="postcard-row">
+                        <span class="postcard-label">📅 Tarix:</span>
+                        <span class="postcard-value" id="pc-date">-</span>
+                    </div>
+                    <div class="postcard-row">
+                        <span class="postcard-label">⏰ Vaxt:</span>
+                        <span class="postcard-value" id="pc-time">-</span>
+                    </div>
+                    <div class="postcard-row">
+                        <span class="postcard-label">🍽️ Plan:</span>
+                        <span class="postcard-value" id="pc-food">-</span>
+                    </div>
+                </div>
+                <div class="postcard-divider">~ ♥ ~</div>
+                <div class="postcard-footer">
+                    <p class="postcard-message">Seni çox istəyirəm... 🌹<br>Bu anı əbədi yadda saxlayacağam 💕</p>
+                </div>
+                <div class="postcard-hearts">✨ 💖 ✨</div>
+            </div>
+        </div>
+
+        <button class="btn btn-whatsapp" onclick="sendToWhatsApp()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white" style="vertical-align:middle;margin-right:8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp-a Göndər
+        </button>
+    </div>
+</div>
+
+<!-- Confetti canvas -->
+<canvas id="confettiCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
